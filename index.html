@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❤️</title> <!-- Tiêu đề tab để trống nhưng vẫn có trái tim nhỏ -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 30% 30%, #ff9a9e, #fad0c4, #fad0c4, #ff9a9e);
+      background-attachment: fixed;
+      font-family: 'Segoe UI', 'Dancing Script', 'Quicksand', cursive, sans-serif;
+      overflow: hidden; /* Ẩn scroll để tập trung vào hiệu ứng */
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+
+    /* Lớp phủ làm mờ nhẹ để chữ nổi */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 240, 245, 0.2);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Container cho vô số trái tim bắn ra */
+    .heart-blast-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    /* Style cho từng trái tim bắn */
+    .blast-heart {
+      position: absolute;
+      font-size: 24px;
+      user-select: none;
+      color: #ff3366;
+      text-shadow: 0 0 10px #ffb6c1, 0 0 20px #ff69b4;
+      will-change: transform, opacity;
+      animation: blast 4s ease-out forwards;
+      bottom: -10%; /* xuất phát từ dưới lên */
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes blast {
+      0% {
+        bottom: -5%;
+        transform: translateX(0) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(calc(100px * var(--direction, 1))) rotate(180deg) scale(1.2);
+      }
+      100% {
+        bottom: 110%;
+        transform: translateX(calc(200px * var(--direction, 1))) rotate(360deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    /* Trái tim rơi từ trên xuống (thêm phần đa dạng) */
+    .fall-heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff99cc;
+      text-shadow: 0 0 8px #ff1493;
+      animation: fall 5s linear infinite;
+      top: -10%;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        top: 110%;
+        transform: translateX(30px) rotate(360deg);
+      }
+    }
+
+    /* Card chứa lời chúc - đơn giản, nổi bật giữa tim */
+    .message-card {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: 0 30px 50px rgba(255, 105, 180, 0.5), 0 0 0 3px rgba(255, 192, 203, 0.7) inset;
+      padding: 40px 30px;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 20px 40px #ffb6c1, 0 0 30px #ff69b4; }
+      to { box-shadow: 0 30px 70px #ff1493, 0 0 60px #ffb6c1; }
+    }
+
+    /* Lời chúc chính */
+    .wish-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.4rem;
+      color: #4a0033;
+      line-height: 1.5;
+      text-shadow: 3px 3px 0 #ffb6c1, 5px 5px 0 #fff0f5;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 25px;
+      border-radius: 50px 10px 50px 10px;
+      border: 2px dashed #ff3388;
+      backdrop-filter: blur(5px);
+      word-break: keep-all;
+    }
+
+    /* Nút điều khiển nhạc */
+    .music-control {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      width: 65px;
+      height: 65px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 0 25px hotpink;
+      transition: 0.2s;
+      color: #c71585;
+    }
+
+    .music-control:hover {
+      transform: scale(1.2);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 35px deeppink;
+    }
+
+    /* Hiệu ứng phụ: trái tim nhỏ xuất hiện khi di chuột (lãng mạn thêm) */
+    .trail-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.4rem;
+      animation: fadeOut 1s forwards;
+      z-index: 9999;
+      color: #ff66b2;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2) translateY(-30px); }
+    }
+
+    /* Không có tiêu đề lớn, chỉ có lời chúc */
+  </style>
+  <!-- Font chữ lãng mạn -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Lớp overlay nhẹ -->
+  <div class="overlay"></div>
+
+  <!-- Container cho trái tim bắn và rơi (sẽ được sinh ra bởi js) -->
+  <div class="heart-blast-container" id="heartContainer"></div>
+
+  <!-- Card lời chúc trung tâm -->
+  <div class="message-card">
+    <div class="wish-text">
+      chúc bé Bống, dưa hấu, mặt trời và công chúa bé bỏng của Minhhh valentine vui vẻ,<br>
+      chúc con nhợn xinhhh gái mãi mãi bên mình.
+    </div>
+  </div>
+
+  <!-- Nút bật nhạc (voice) -->
+  <div class="music-control" id="musicToggle">🔇</div>
+
+  <!-- Audio ẩn - dùng một bài nhạc nền valentine lãng mạn (không lời) -->
+  <audio id="bgMusic" loop preload="auto" style="display: none;">
+    <!-- Link nhạc từ Pixabay (love story piano) -->
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/22/audio_00b7f1536c.mp3?filename=love-story-128-yarn-11855.mp3" type="audio/mpeg">
+    Trình duyệt không hỗ trợ audio.
+  </audio>
+
+  <script>
+    (function() {
+      // --- Cấu hình ---
+      const container = document.getElementById('heartContainer');
+      const music = document.getElementById('bgMusic');
+      const toggleBtn = document.getElementById('musicToggle');
+
+      // Hàm tạo trái tim bắn lên (blast)
+      function createBlastHeart() {
+        const heart = document.createElement('span');
+        heart.classList.add('blast-heart');
+        heart.innerHTML = '❤️';
+        // random kích thước
+        const size = Math.floor(Math.random() * 40 + 20); // 20-60px
+        heart.style.fontSize = size + 'px';
+        // vị trí ngang random
+        const leftPos = Math.random() * 100;
+        heart.style.left = leftPos + '%';
+        // hướng lệch trái/phải
+        const direction = Math.random() > 0.5 ? 1 : -1;
+        heart.style.setProperty('--direction', direction);
+        // thời gian bay random
+        const duration = Math.random() * 3 + 3; // 3-6s
+        heart.style.animation = `blast ${duration}s ease-out forwards`;
+        // delay ngẫu nhiên để không bay cùng lúc
+        heart.style.animationDelay = Math.random() * 0.5 + 's';
+        // màu sắc đa dạng
+        const colors = ['#ff3366', '#ff69b4', '#ff1493', '#ff7b9c', '#ffb3c6', '#e84393', '#fd79a8'];
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+        container.appendChild(heart);
+
+        // tự xóa sau khi bay xong
+        setTimeout(() => {
+          if (heart.parentNode) heart.remove();
+        }, (duration + 0.5) * 1000);
+      }
+
+      // Hàm tạo trái tim rơi từ trên xuống (fall) - để dày đặc hơn
+      function createFallHeart() {
+        const heart = document.createElement('span');
+        heart.classList.add('fall-heart');
+        heart.innerHTML = '❤️';
+        const size = Math.floor(Math.random() * 25 + 15);
+        heart.style.fontSize = size + 'px';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = Math.random() * 5 + 4 + 's'; // 4-9s
+        heart.style.animationDelay = Math.random() * 3 + 's';
+        heart.style.color = `hsl(${Math.random() * 20 + 340}, 80%, 70%)`; // tông hồng đỏ
+        container.appendChild(heart);
+
+        setTimeout(() => {
+          if (heart.parentNode) heart.remove();
+        }, 10000); // fall dài hơn
+      }
+
+      // Bắn hàng loạt tim khi load
+      for (let i = 0; i < 70; i++) {
+        setTimeout(() => createBlastHeart(), i * 30); // dồn dập
+        setTimeout(() => createFallHeart(), i * 40);
+      }
+
+      // Liên tục bắn thêm tim mới (bất tận)
+      setInterval(() => {
+        // bắn 3-5 trái tim mỗi lần
+        const count = Math.floor(Math.random() * 5) + 3;
+        for (let i = 0; i < count; i++) {
+          createBlastHeart();
+          createFallHeart(); // thêm tim rơi
+        }
+      }, 400);
+
+      // Thêm trái tim theo chuyển động chuột (rất lãng mạn và bất ngờ)
+      document.addEventListener('mousemove', function(e) {
+        if (Math.random() < 0.15) { // 15% mỗi lần di chuột tạo tim
+          const heart = document.createElement('span');
+          heart.classList.add('trail-heart');
+          heart.innerHTML = '❤️';
+          heart.style.left = e.clientX + 'px';
+          heart.style.top = e.clientY + 'px';
+          heart.style.fontSize = Math.floor(Math.random() * 20 + 15) + 'px';
+          document.body.appendChild(heart);
+          setTimeout(() => {
+            if (heart.parentNode) heart.remove();
+          }, 1000);
+        }
+      });
+
+      // Xử lý nhạc nền (voice)
+      let isPlaying = false;
+
+      // Hàm bắt đầu phát (cần tương tác từ người dùng do auto-play bị chặn)
+      function playMusic() {
+        music.play().then(() => {
+          isPlaying = true;
+          toggleBtn.innerHTML = '🎵';
+          toggleBtn.style.color = '#c71585';
+        }).catch(e => {
+          console.log('Chưa thể phát nhạc, cần tương tác thêm');
+          isPlaying = false;
+          toggleBtn.innerHTML = '🔇';
+        });
+      }
+
+      function pauseMusic() {
+        music.pause();
+        isPlaying = false;
+        toggleBtn.innerHTML = '🔇';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pauseMusic();
+        } else {
+          playMusic();
+        }
+      });
+
+      // Tự động thử phát khi người dùng click bất kỳ đâu lần đầu (tăng trải nghiệm)
+      document.body.addEventListener('click', function initAudio() {
+        if (!isPlaying && music.paused) {
+          playMusic();
+        }
+        // chỉ cần một lần, nhưng giữ lại cho lần sau vẫn dùng nút
+      }, { once: true }); // chỉ lần click đầu tiên mới auto-play
+
+      // Preload nhạc
+      music.load();
+
+      // Nếu muốn tạo thêm bất ngờ, có thể cho tim bay theo góc xoay
+    })();
+  </script>
+</body>
+</html>
